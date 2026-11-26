@@ -120,6 +120,8 @@ public:
     }
 
     ssize_t readFd(int fd,int *savedErrno);
+
+    ssize_t writeFd(int fd,int *savedErrno);
 private:
     std::vector<char> buffer_;
     size_t readerIndex_;

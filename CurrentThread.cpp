@@ -1,12 +1,13 @@
 #include "CurrentThread.h"
 
-
+#include <unistd.h>
+#include <sys/syscall.h>
 
 namespace CurrentThread
 {
     __thread int t_cachedTid=0;
 
-    void cachedTid()
+    void cacheTid()
     {
         if(t_cachedTid == 0)
         {

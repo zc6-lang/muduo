@@ -12,7 +12,7 @@
         Logger &logger=Logger::instance();\
         logger.setLogLevel(INFO);\
         char buf[1024]={0};\
-        snprintf(buf,1024,logmsgFormat,##__VA_ARGS__);\
+        snprintf(buf, 1024, "[%s:%d] " logmsgFormat, __FILE__, __LINE__, ##__VA_ARGS__); \
         logger.log(buf);\
     }while(0)
 

@@ -23,6 +23,7 @@ TcpServer::TcpServer(EventLoop *loop,const InetAddress &listenAddr,const std::st
         ,ConnectionCallback_()
         ,MessageCallback_()
         ,nextConnId_(1)
+        ,started_(0)//不初始化就无法 调用tcpserver::start(),进行绑定以及启动线程池
 {
     //当有新用户连接时，会执行TcpServer::newConnectino回调
     acceptor_->setNewConnectionCallback(std::bind(&TcpServer::newConnection,this,std::placeholders::_1,std::placeholders::_2));

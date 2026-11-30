@@ -31,12 +31,15 @@ void Socket::listen()
     }
 }
 
+
+//日志打印显示errno=22,表示参数错误，查看man文档了解到accept的第3个参数必须初始化
 int Socket::accept(InetAddress *peeraddr)
 {
     sockaddr_in addr;
-    socklen_t len;
+    socklen_t len=sizeof addr;
     bzero(&addr,sizeof addr);
-    int connfd=::accept(sockfd_,(sockaddr*)&addr,&len);
+    //int connfd=::accept(sockfd_,(sockaddr*)&addr,&len);
+    int connfd=::accept4(sockfd_,(sockaddr*)&addr,&len,SOCK_NONBLOCK | SOCK_CLOEXEC);//设置自动关闭和非阻塞
     if(connfd>=0)
     {
         peeraddr->setSockAddr(addr);

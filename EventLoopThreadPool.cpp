@@ -32,7 +32,10 @@ void EventLoopThreadPool::start(const ThreadInitCallback&cb)
     //整个服务端只有一个线程，运行着baseloop
     if(numThreads_ == 0)
     {
-        cb(baseLoop_);
+        if(cb)//这里出现调用崩溃，加判空判断    start 带默认参数会传入空 `std::function`，单线程分支直接调用空调回触发 `bad_function_call`，增加 `if(cb)` 判空即可规避
+        {
+            cb(baseLoop_);
+        }
     }
 }
 

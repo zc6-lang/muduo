@@ -1,12 +1,15 @@
 cmake_minimum_required(VERSION 3.5...4.0)
 project(mymuduo)
 
-#mymuduo最终编译成so动态库，设置动态库的路径,放在根目录的lib文件夹下面
 set(LIBRARY_OUTPUT_PATH ${PROJECT_SOURCE_DIR}/lib)
-#设置调试信息,以及启动c++11标准
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -std=c++11")
 
-#定义参与编译的源代码文件，扫描指定目录<dir>下所有.cpp/.c源文件，把文件名列表存入变量
+# Debug 构建 + 关闭优化 + 调试信息
+set(CMAKE_BUILD_TYPE Debug CACHE STRING "Build type")
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# 强制编译参数：-g 调试符号，-O0 无优化
+add_compile_options(-g -O0)
+
 aux_source_directory(. SRC_LIST)
-#编译生成动态库mymuduo
 add_library(mymuduo SHARED ${SRC_LIST})
